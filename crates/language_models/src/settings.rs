@@ -4,7 +4,8 @@ use collections::HashMap;
 use settings::RegisterSetting;
 
 use crate::provider::{
-    anthropic::AnthropicSettings, bedrock::AmazonBedrockSettings, cloud::ZedDotDevSettings,
+    anthropic::AnthropicSettings, bedrock::AmazonBedrockSettings,
+    cloud::ZedDotDevSettings, cloudflare_ai_gateway::CloudflareAiGatewaySettings,
     deepseek::DeepSeekSettings, google::GoogleSettings, lmstudio::LmStudioSettings,
     mistral::MistralSettings, ollama::OllamaSettings, open_ai::OpenAiSettings,
     open_ai_compatible::OpenAiCompatibleSettings, open_router::OpenRouterSettings,
@@ -15,6 +16,7 @@ use crate::provider::{
 pub struct AllLanguageModelSettings {
     pub anthropic: AnthropicSettings,
     pub bedrock: AmazonBedrockSettings,
+    pub cloudflare_ai_gateway: CloudflareAiGatewaySettings,
     pub deepseek: DeepSeekSettings,
     pub google: GoogleSettings,
     pub lmstudio: LmStudioSettings,
@@ -36,6 +38,7 @@ impl settings::Settings for AllLanguageModelSettings {
         let language_models = content.language_models.clone().unwrap();
         let anthropic = language_models.anthropic.unwrap();
         let bedrock = language_models.bedrock.unwrap();
+        let cloudflare_ai_gateway = language_models.cloudflare_ai_gateway.unwrap();
         let deepseek = language_models.deepseek.unwrap();
         let google = language_models.google.unwrap();
         let lmstudio = language_models.lmstudio.unwrap();
@@ -62,6 +65,11 @@ impl settings::Settings for AllLanguageModelSettings {
                 authentication_method: bedrock.authentication_method.map(Into::into),
                 allow_global: bedrock.allow_global,
                 allow_extended_context: bedrock.allow_extended_context,
+            },
+            cloudflare_ai_gateway: CloudflareAiGatewaySettings {
+                account_id: cloudflare_ai_gateway.account_id.unwrap_or_default(),
+                gateway_id: cloudflare_ai_gateway.gateway_id.unwrap_or_default(),
+                available_models: cloudflare_ai_gateway.available_models.unwrap_or_default(),
             },
             deepseek: DeepSeekSettings {
                 api_url: deepseek.api_url.unwrap(),

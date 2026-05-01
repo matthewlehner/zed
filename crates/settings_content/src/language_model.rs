@@ -12,6 +12,7 @@ use std::sync::Arc;
 pub struct AllLanguageModelSettingsContent {
     pub anthropic: Option<AnthropicSettingsContent>,
     pub bedrock: Option<AmazonBedrockSettingsContent>,
+    pub cloudflare_ai_gateway: Option<CloudflareAiGatewaySettingsContent>,
     pub deepseek: Option<DeepseekSettingsContent>,
     pub google: Option<GoogleSettingsContent>,
     pub lmstudio: Option<LmStudioSettingsContent>,
@@ -339,6 +340,30 @@ pub struct VercelAiGatewaySettingsContent {
 #[with_fallible_options]
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema, MergeFrom)]
 pub struct VercelAiGatewayAvailableModel {
+    pub name: String,
+    pub display_name: Option<String>,
+    pub max_tokens: u64,
+    pub max_output_tokens: Option<u64>,
+    pub max_completion_tokens: Option<u64>,
+    #[serde(default)]
+    pub capabilities: OpenAiCompatibleModelCapabilities,
+}
+
+#[with_fallible_options]
+#[derive(Default, Clone, Debug, Serialize, Deserialize, PartialEq, JsonSchema, MergeFrom)]
+pub struct CloudflareAiGatewaySettingsContent {
+    /// Cloudflare account ID. Found in the Cloudflare dashboard.
+    pub account_id: Option<String>,
+    /// Cloudflare AI Gateway ID. Defaults to `default`.
+    pub gateway_id: Option<String>,
+    pub available_models: Option<Vec<CloudflareAiGatewayAvailableModel>>,
+}
+
+#[with_fallible_options]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema, MergeFrom)]
+pub struct CloudflareAiGatewayAvailableModel {
+    /// The model name as accepted by `/compat/chat/completions`, in the form
+    /// `{provider}/{model}` (e.g. `openai/gpt-4o`, `anthropic/claude-3-5-sonnet`).
     pub name: String,
     pub display_name: Option<String>,
     pub max_tokens: u64,

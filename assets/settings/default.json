@@ -2327,6 +2327,7 @@
       "api_url": "https://api.anthropic.com",
     },
     "bedrock": {},
+    "cloudflare_ai_gateway": {},
     "google": {
       "api_url": "https://generativelanguage.googleapis.com",
     },
